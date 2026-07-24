@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project page for mmSimPrior, a simulation-pretrained framework for data-efficient real-world generalizable radar-based human motion reconstruction.">
+  <title>mmSimPrior | Project Page</title>
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="data:,">
+  <script defer src="./static/js/index.js"></script>
+</head>
+<body id="top">
+
+<nav class="navbar project-nav" role="navigation" aria-label="Main navigation">
+  <div class="container nav-container">
+    <div class="navbar-brand">
+      <a class="navbar-item nav-brand" href="#top" aria-label="mmSimPrior home"><span class="brand-word">mmSimPrior</span></a>
+      <a role="button" class="navbar-burger" aria-label="Open navigation" aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </a>
+    </div>
+    <div class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#abstract">Abstract</a>
+        <a class="navbar-item" href="#overview">Overview</a>
+        <a class="navbar-item" href="#adaptation">Adaptation</a>
+        <a class="navbar-item" href="#zero-shot">Zero-shot</a>
+        <a class="navbar-item" href="#generalization">Generalization</a>
+        <a class="navbar-item" href="#rtpose">RT-Pose</a>
+        <a class="navbar-item" href="#comparisons">Comparisons</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="project-header">
+  <div class="container page-container has-text-centered">
+    <p class="review-note">Preprint project page</p>
+    <h1 class="project-title">
+      <span class="brand-word">mmSimPrior</span>: Learning Simulation Priors for Data-Efficient Real-World Generalizable Radar-Based Human Motion Reconstruction
+    </h1>
+    <p class="project-authors">
+      <a href="https://ch3ngguo.github.io/">Cheng Guo</a><sup>1</sup>,
+      Qiming Cao<sup>2</sup>,
+      Shengkai Xu<sup>1</sup>,
+      Haoyu Xie<sup>1</sup>,
+      Kaixiang Su<sup>1</sup>,
+      Pu Wang<sup>1</sup>,
+      Hongfei Xue<sup>1</sup>
+    </p>
+    <p class="project-affiliations">
+      <span><sup>1</sup>University of North Carolina at Charlotte</span>
+      <span><sup>2</sup>Purdue University</span>
+    </p>
+    <div class="resource-actions" aria-label="Project resources">
+      <a class="resource-button" href="./static/paper/mmSimPrior.pdf" target="_blank" rel="noopener">Paper PDF</a>
+      <span class="resource-button is-disabled" aria-disabled="true">arXiv &middot; Coming soon</span>
+      <span class="resource-button is-disabled" aria-disabled="true">Code &middot; Coming soon</span>
+    </div>
+    <p class="header-summary">
+      Learning transferable signal, motion, and mapping priors from large-scale simulation for real-world radar-based human motion reconstruction.
+    </p>
+    <p class="mode-summary">
+      <span class="cls-text">Classification for constrained zero-shot transfer</span>
+      <span class="mode-separator" aria-hidden="true">&middot;</span>
+      <span class="reg-text">Regression for flexible limited-data adaptation</span>
+    </p>
+
+    <figure class="hero-media">
+      <video id="hero-video" controls autoplay muted loop playsinline preload="metadata"
+             poster="./static/videos/hero/overview.webp"
+             aria-label="mmSimPrior reconstruction examples for four human motions">
+        <source src="./static/videos/hero/overview.webm" type="video/webm">
+      </video>
+      <figcaption>
+        Jumping Jack, Basketball Shot, Squat, and Throw. Radar inputs, ground-truth motion, and reconstructions from the complementary <span class="cls-text">mmSimPrior-Cls</span> and <span class="reg-text">mmSimPrior-Reg</span> modes.
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="section paper-section section-muted" id="abstract">
+    <div class="container text-container">
+      <h2 class="section-title">Abstract</h2>
+      <div class="abstract-copy">
+        <p>
+          Millimeter-wave (mmWave) radar offers privacy-preserving and lighting-robust sensing for human motion reconstruction, but learning models that generalize across real deployments requires diverse paired radar&ndash;motion data that are costly to collect. Simulation provides scalable supervision, yet models trained on clean synthetic signals transfer poorly because of multipath, clutter, response statistics, and resolution degradation.
+        </p>
+        <p>
+          We present <strong>mmSimPrior</strong>, a simulation-pretrained framework that factorizes transferable knowledge into signal, motion, and radar-to-motion mapping priors. A multi-modal signal encoder is pretrained with a physics-informed domain-randomization curriculum that emulates propagation- and acquisition-level variations, while a joint-temporal tokenizer learns a discrete prior over plausible human motion. A shared mapping prior supports classification over a learned motion codebook for constrained zero-shot reconstruction and continuous regression for flexible limited-data adaptation.
+        </p>
+        <p>
+          We further construct a 4.2M-frame, 31K-sequence dataset suite and introduce a No-Overlap Setting that excludes repeated complete subject&ndash;environment&ndash;location&ndash;motion configurations across adaptation and test. Experiments on mmSimPrior-Real and RT-Pose demonstrate consistent gains: with only 24 paired real sequences, <span class="reg-text">mmSimPrior-Reg</span> reduces MPJPE by 24.7&ndash;39.0% over the strongest baseline across the three environments, while <span class="cls-text">mmSimPrior-Cls</span> reduces zero-shot MPJPE by 8.5% without finetuning.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper-section" id="overview">
+    <div class="container page-container">
+      <div class="section-intro text-container">
+        <h2 class="section-title">Overview</h2>
+        <p class="section-lead">
+          mmSimPrior shifts paired supervision from scarce real recordings to large-scale simulated radar&ndash;motion data, then transfers the learned priors to real deployments.
+        </p>
+      </div>
+      <figure class="overview-figure">
+        <div class="overview-scroll">
+          <img class="overview-image" src="./static/images/overview.webp"
+               alt="Overview of mmSimPrior simulation priors, transfer modes, dataset scale, and No-Overlap Setting"
+               loading="lazy">
+        </div>
+        <figcaption>
+          <strong>Overview of mmSimPrior.</strong> Physics-informed domain randomization supports transferable signal, motion, and mapping priors for zero-shot reconstruction and motion-prior-guided real-world adaptation.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section paper-section section-muted" id="adaptation">
+    <div class="container page-container">
+      <div class="section-intro text-container accent-reg">
+        <h2 class="section-title">Minute-level Real-world Adaptation</h2>
+        <p class="section-lead">
+          With only 24 paired real sequences, approximately one minute of supervision, <span class="reg-text">mmSimPrior-Reg</span> reduces MPJPE by 27.0%, 24.7%, and 39.0% in Hall, Lab, and Studio relative to the strongest adapted baseline.
+        </p>
+      </div>
+
+      <figure class="media-carousel" data-carousel data-accent="reg" aria-label="Minute-level real-world adaptation examples">
+        <div class="carousel-stage">
+          <video class="carousel-video" controls muted loop playsinline preload="none"
+                 id="adaptation-jump" data-title="Jump Forward + Back" data-context="Hall &middot; Mid"
+                 poster="./static/videos/adaptation/jump-forward-back.webp" aria-label="Jump forward and back reconstruction comparison">
+            <source src="./static/videos/adaptation/jump-forward-back.webm" type="video/webm">
+          </video>
+          <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                 id="adaptation-kick" data-title="Kick" data-context="Studio &middot; s3 &middot; Mid"
+                 poster="./static/videos/adaptation/kick.webp" aria-label="Kick reconstruction comparison">
+            <source src="./static/videos/adaptation/kick.webm" type="video/webm">
+          </video>
+          <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                 id="adaptation-bow" data-title="Bow" data-context="Studio &middot; s3 &middot; Mid"
+                 poster="./static/videos/adaptation/bow.webp" aria-label="Bow reconstruction comparison">
+            <source src="./static/videos/adaptation/bow.webm" type="video/webm">
+          </video>
+          <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                 id="adaptation-punch" data-title="Punch" data-context="Studio &middot; s4 &middot; Mid"
+                 poster="./static/videos/adaptation/punch.webp" aria-label="Punch reconstruction comparison">
+            <source src="./static/videos/adaptation/punch.webm" type="video/webm">
+          </video>
+          <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Previous adaptation video" title="Previous video"><span aria-hidden="true">&#8249;</span></button>
+          <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Next adaptation video" title="Next video"><span aria-hidden="true">&#8250;</span></button>
+          <span class="carousel-count" data-carousel-count aria-live="polite">1 / 4</span>
+        </div>
+        <figcaption class="carousel-caption">
+          <span data-carousel-context>Hall &middot; Mid</span>
+          <strong data-carousel-title>Jump Forward + Back</strong>
+        </figcaption>
+        <div class="carousel-tabs" role="tablist" aria-label="Adaptation motions">
+          <button type="button" class="carousel-tab" role="tab" aria-selected="true" aria-controls="adaptation-jump" data-carousel-index="0">Jump Forward + Back</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="adaptation-kick" data-carousel-index="1" tabindex="-1">Kick</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="adaptation-bow" data-carousel-index="2" tabindex="-1">Bow</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="adaptation-punch" data-carousel-index="3" tabindex="-1">Punch</button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section paper-section" id="zero-shot">
+    <div class="container page-container">
+      <div class="section-intro text-container accent-cls">
+        <h2 class="section-title">Zero-shot Transfer</h2>
+        <p class="section-lead">
+          Without target-benchmark adaptation, the frozen motion codebook constrains uncertain radar features toward plausible motion. On unseen environments, <span class="cls-text">mmSimPrior-Cls</span> improves MPJPE and PA-MPJPE by 8.5% and 7.5% over the strongest baseline.
+        </p>
+      </div>
+
+      <figure class="media-carousel" data-carousel data-accent="cls" aria-label="Zero-shot transfer examples">
+        <div class="carousel-stage">
+          <video class="carousel-video" controls muted loop playsinline preload="none"
+                 id="zero-arm-swing" data-title="Arm Swing" data-context="Lab &middot; s4 &middot; Near"
+                 poster="./static/videos/zero-shot/arm-swing.webp" aria-label="Zero-shot arm swing reconstruction comparison">
+            <source src="./static/videos/zero-shot/arm-swing.webm" type="video/webm">
+          </video>
+          <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                 id="zero-breaststroke" data-title="Breaststroke Arms" data-context="Studio &middot; s2 &middot; Near"
+                 poster="./static/videos/zero-shot/breaststroke-arms.webp" aria-label="Zero-shot breaststroke arms reconstruction comparison">
+            <source src="./static/videos/zero-shot/breaststroke-arms.webm" type="video/webm">
+          </video>
+          <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                 id="zero-reverse-fly" data-title="Reverse Fly" data-context="Hall &middot; Near"
+                 poster="./static/videos/zero-shot/reverse-fly.webp" aria-label="Zero-shot reverse fly reconstruction comparison">
+            <source src="./static/videos/zero-shot/reverse-fly.webm" type="video/webm">
+          </video>
+          <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Previous zero-shot video" title="Previous video"><span aria-hidden="true">&#8249;</span></button>
+          <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Next zero-shot video" title="Next video"><span aria-hidden="true">&#8250;</span></button>
+          <span class="carousel-count" data-carousel-count aria-live="polite">1 / 3</span>
+        </div>
+        <figcaption class="carousel-caption">
+          <span data-carousel-context>Lab &middot; s4 &middot; Near</span>
+          <strong data-carousel-title>Arm Swing</strong>
+        </figcaption>
+        <div class="carousel-tabs" role="tablist" aria-label="Zero-shot motions">
+          <button type="button" class="carousel-tab" role="tab" aria-selected="true" aria-controls="zero-arm-swing" data-carousel-index="0">Arm Swing</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="zero-breaststroke" data-carousel-index="1" tabindex="-1">Breaststroke Arms</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="zero-reverse-fly" data-carousel-index="2" tabindex="-1">Reverse Fly</button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section paper-section section-muted" id="generalization">
+    <div class="container page-container">
+      <div class="section-intro text-container">
+        <h2 class="section-title">Generalization to Held-out Factors</h2>
+        <p class="section-lead">
+          The No-Overlap Setting prevents any adaptation&ndash;test pair from sharing the same complete subject, environment, sensing location, and motion configuration. We separately isolate environment, subject-identity, and motion-category shifts below.
+        </p>
+      </div>
+
+      <section class="generalization-subsection" aria-labelledby="unseen-environment-title">
+        <div class="subsection-intro text-container">
+          <p class="subsection-index">Held-out factor 01</p>
+          <h3 id="unseen-environment-title">Unseen Environment</h3>
+          <p>
+            Hall-to-Lab adaptation evaluates a deployment environment absent from finetuning, while zero-shot evaluation uses no target-benchmark adaptation. The shift introduces unseen clutter, multipath patterns, and reflective structures.
+          </p>
+        </div>
+
+        <figure class="media-carousel" data-carousel data-accent="mixed" aria-label="Unseen environment examples">
+          <div class="carousel-stage">
+            <video class="carousel-video" controls muted loop playsinline preload="none"
+                   id="env-side-arm" data-title="Side Arm Raise" data-context="Unseen Lab &middot; s2 &middot; Mid"
+                   poster="./static/videos/generalization/environment/side-arm-raise.webp" aria-label="Unseen environment side arm raise reconstruction comparison">
+              <source src="./static/videos/generalization/environment/side-arm-raise.webm" type="video/webm">
+            </video>
+            <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                   id="env-march" data-title="March in Place" data-context="Unseen Lab &middot; s3 &middot; Far"
+                   poster="./static/videos/generalization/environment/march-in-place.webp" aria-label="Unseen environment march in place reconstruction comparison">
+              <source src="./static/videos/generalization/environment/march-in-place.webm" type="video/webm">
+            </video>
+            <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                   id="env-sit-stand" data-title="Sit to Stand" data-context="Unseen Lab &middot; s3 &middot; Mid"
+                   poster="./static/videos/generalization/environment/sit-to-stand.webp" aria-label="Unseen environment sit to stand reconstruction comparison">
+              <source src="./static/videos/generalization/environment/sit-to-stand.webm" type="video/webm">
+            </video>
+            <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                   id="env-table-tennis" data-title="Table-tennis Shot" data-context="Unseen Lab &middot; s2 &middot; Far"
+                   poster="./static/videos/generalization/environment/table-tennis-shot.webp" aria-label="Unseen environment table-tennis shot reconstruction comparison">
+              <source src="./static/videos/generalization/environment/table-tennis-shot.webm" type="video/webm">
+            </video>
+            <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Previous unseen environment video" title="Previous video"><span aria-hidden="true">&#8249;</span></button>
+            <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Next unseen environment video" title="Next video"><span aria-hidden="true">&#8250;</span></button>
+            <span class="carousel-count" data-carousel-count aria-live="polite">1 / 4</span>
+          </div>
+          <figcaption class="carousel-caption">
+            <span data-carousel-context>Unseen Lab &middot; s2 &middot; Mid</span>
+            <strong data-carousel-title>Side Arm Raise</strong>
+          </figcaption>
+          <div class="carousel-tabs" role="tablist" aria-label="Unseen environment motions">
+            <button type="button" class="carousel-tab" role="tab" aria-selected="true" aria-controls="env-side-arm" data-carousel-index="0">Side Arm Raise</button>
+            <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="env-march" data-carousel-index="1" tabindex="-1">March in Place</button>
+            <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="env-sit-stand" data-carousel-index="2" tabindex="-1">Sit to Stand</button>
+            <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="env-table-tennis" data-carousel-index="3" tabindex="-1">Table-tennis Shot</button>
+          </div>
+        </figure>
+      </section>
+
+      <section class="generalization-subsection" aria-labelledby="unseen-subject-title">
+        <div class="subsection-intro text-container">
+          <p class="subsection-index">Held-out factor 02</p>
+          <h3 id="unseen-subject-title">Unseen Subject</h3>
+          <p>
+            Nine-fold leave-one-subject-out adaptation reserves one participant for testing while using 24 sequences from the remaining participants. Over 1,013 held-out-subject recordings, <span class="reg-text">mmSimPrior-Reg</span> reaches 72.6 mm MPJPE and both modes remain robust to unseen body geometry and motion style.
+          </p>
+        </div>
+
+        <figure class="media-carousel" data-carousel data-accent="mixed" aria-label="Unseen subject examples">
+          <div class="carousel-stage">
+            <video class="carousel-video" controls muted loop playsinline preload="none"
+                   id="subject-wave" data-title="High Arm Wave" data-context="Lab &middot; held-out s1 &middot; Mid"
+                   poster="./static/videos/generalization/subject/high-arm-wave.webp" aria-label="Unseen subject high arm wave reconstruction comparison">
+              <source src="./static/videos/generalization/subject/high-arm-wave.webm" type="video/webm">
+            </video>
+            <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                   id="subject-forward-back" data-title="Walk Forward + Backward" data-context="Lab &middot; held-out s2 &middot; Mid"
+                   poster="./static/videos/generalization/subject/walk-forward-backward.webp" aria-label="Unseen subject walk forward and backward reconstruction comparison">
+              <source src="./static/videos/generalization/subject/walk-forward-backward.webm" type="video/webm">
+            </video>
+            <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                   id="subject-turn" data-title="Turn Left 90&deg; + Back" data-context="Studio &middot; held-out s5 &middot; Far"
+                   poster="./static/videos/generalization/subject/turn-left-90-back.webp" aria-label="Unseen subject turn left 90 degrees and back reconstruction comparison">
+              <source src="./static/videos/generalization/subject/turn-left-90-back.webm" type="video/webm">
+            </video>
+            <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                   id="subject-clockwise" data-title="Clockwise Walk" data-context="Studio &middot; held-out s5 &middot; Far"
+                   poster="./static/videos/generalization/subject/clockwise-walk.webp" aria-label="Unseen subject clockwise walk reconstruction comparison">
+              <source src="./static/videos/generalization/subject/clockwise-walk.webm" type="video/webm">
+            </video>
+            <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Previous unseen subject video" title="Previous video"><span aria-hidden="true">&#8249;</span></button>
+            <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Next unseen subject video" title="Next video"><span aria-hidden="true">&#8250;</span></button>
+            <span class="carousel-count" data-carousel-count aria-live="polite">1 / 4</span>
+          </div>
+          <figcaption class="carousel-caption">
+            <span data-carousel-context>Lab &middot; held-out s1 &middot; Mid</span>
+            <strong data-carousel-title>High Arm Wave</strong>
+          </figcaption>
+          <div class="carousel-tabs" role="tablist" aria-label="Unseen subject motions">
+            <button type="button" class="carousel-tab" role="tab" aria-selected="true" aria-controls="subject-wave" data-carousel-index="0">High Arm Wave</button>
+            <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="subject-forward-back" data-carousel-index="1" tabindex="-1">Walk Forward + Backward</button>
+            <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="subject-turn" data-carousel-index="2" tabindex="-1">Turn Left 90&deg; + Back</button>
+            <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="subject-clockwise" data-carousel-index="3" tabindex="-1">Clockwise Walk</button>
+          </div>
+        </figure>
+      </section>
+
+      <section class="generalization-subsection" aria-labelledby="unseen-motion-title">
+        <div class="subsection-intro text-container">
+          <p class="subsection-index">Held-out factor 03</p>
+          <h3 id="unseen-motion-title">Unseen Motion</h3>
+          <p>
+            Motion categories in this split are absent from the 24-sequence adaptation set. Across 454 recordings from Hall, Lab, and Studio, the simulation priors preserve action-specific articulation and temporal plausibility beyond the observed motion vocabulary.
+          </p>
+        </div>
+
+        <figure class="media-carousel" data-carousel data-accent="mixed" aria-label="Unseen motion examples">
+          <div class="carousel-stage">
+            <video class="carousel-video" controls muted loop playsinline preload="none"
+                   id="motion-jump-rope" data-title="Jump Rope" data-context="Lab &middot; held-out motion &middot; Mid"
+                   poster="./static/videos/generalization/motion/jump-rope.webp" aria-label="Unseen motion jump rope reconstruction comparison">
+              <source src="./static/videos/generalization/motion/jump-rope.webm" type="video/webm">
+            </video>
+            <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                   id="motion-throw" data-title="Throw-like Arm Swing" data-context="Studio &middot; held-out motion &middot; Far"
+                   poster="./static/videos/generalization/motion/throw-like-arm-swing.webp" aria-label="Unseen motion throw-like arm swing reconstruction comparison">
+              <source src="./static/videos/generalization/motion/throw-like-arm-swing.webm" type="video/webm">
+            </video>
+            <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                   id="motion-side-walk" data-title="Side Walk + Turn Back" data-context="Studio &middot; held-out motion &middot; Near"
+                   poster="./static/videos/generalization/motion/side-walk-turn-back.webp" aria-label="Unseen motion side walk and turn back reconstruction comparison">
+              <source src="./static/videos/generalization/motion/side-walk-turn-back.webm" type="video/webm">
+            </video>
+            <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                   id="motion-turn-around" data-title="Walk Forward + Turn Around" data-context="Hall &middot; held-out motion &middot; Far"
+                   poster="./static/videos/generalization/motion/walk-forward-turn-around.webp" aria-label="Unseen motion walk forward and turn around reconstruction comparison">
+              <source src="./static/videos/generalization/motion/walk-forward-turn-around.webm" type="video/webm">
+            </video>
+            <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Previous unseen motion video" title="Previous video"><span aria-hidden="true">&#8249;</span></button>
+            <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Next unseen motion video" title="Next video"><span aria-hidden="true">&#8250;</span></button>
+            <span class="carousel-count" data-carousel-count aria-live="polite">1 / 4</span>
+          </div>
+          <figcaption class="carousel-caption">
+            <span data-carousel-context>Lab &middot; held-out motion &middot; Mid</span>
+            <strong data-carousel-title>Jump Rope</strong>
+          </figcaption>
+          <div class="carousel-tabs" role="tablist" aria-label="Unseen motion examples">
+            <button type="button" class="carousel-tab" role="tab" aria-selected="true" aria-controls="motion-jump-rope" data-carousel-index="0">Jump Rope</button>
+            <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="motion-throw" data-carousel-index="1" tabindex="-1">Throw-like Arm Swing</button>
+            <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="motion-side-walk" data-carousel-index="2" tabindex="-1">Side Walk + Turn Back</button>
+            <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="motion-turn-around" data-carousel-index="3" tabindex="-1">Walk Forward + Turn Around</button>
+          </div>
+        </figure>
+      </section>
+    </div>
+  </section>
+
+  <section class="section paper-section" id="rtpose">
+    <div class="container page-container">
+      <div class="section-intro text-container accent-reg">
+        <h2 class="section-title">External Validation on RT-Pose</h2>
+        <p class="section-lead">
+          On the public RT-Pose benchmark, <span class="reg-text">mmSimPrior-Reg</span> improves MPJPE, PA-MPJPE, and MPVPE over the strongest adapted baseline by 9.1 mm, 3.5 mm, and 12.6 mm, demonstrating transfer beyond the collected benchmark.
+        </p>
+      </div>
+
+      <figure class="media-carousel" data-carousel data-accent="reg" aria-label="RT-Pose validation examples">
+        <div class="carousel-stage">
+          <video class="carousel-video" controls muted loop playsinline preload="none"
+                 id="rtpose-stand-wave" data-title="Stand and Wave Hand" data-context="RT-Pose &middot; seq156"
+                 poster="./static/videos/rtpose/stand-wave-hand.webp" aria-label="RT-Pose stand and wave hand reconstruction comparison">
+            <source src="./static/videos/rtpose/stand-wave-hand.webm" type="video/webm">
+          </video>
+          <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                 id="rtpose-walk-wave-21" data-title="Walk and Wave Hand" data-context="RT-Pose &middot; seq021"
+                 poster="./static/videos/rtpose/walk-wave-seq021.webp" aria-label="RT-Pose sequence 21 walk and wave hand reconstruction comparison">
+            <source src="./static/videos/rtpose/walk-wave-seq021.webm" type="video/webm">
+          </video>
+          <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                 id="rtpose-walk-wave-162" data-title="Walk and Wave Hand" data-context="RT-Pose &middot; seq162"
+                 poster="./static/videos/rtpose/walk-wave-seq162.webp" aria-label="RT-Pose sequence 162 walk and wave hand reconstruction comparison">
+            <source src="./static/videos/rtpose/walk-wave-seq162.webm" type="video/webm">
+          </video>
+          <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                 id="rtpose-walk-183" data-title="Walk" data-context="RT-Pose &middot; seq183"
+                 poster="./static/videos/rtpose/walk-seq183.webp" aria-label="RT-Pose sequence 183 walking reconstruction comparison">
+            <source src="./static/videos/rtpose/walk-seq183.webm" type="video/webm">
+          </video>
+          <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Previous RT-Pose video" title="Previous video"><span aria-hidden="true">&#8249;</span></button>
+          <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Next RT-Pose video" title="Next video"><span aria-hidden="true">&#8250;</span></button>
+          <span class="carousel-count" data-carousel-count aria-live="polite">1 / 4</span>
+        </div>
+        <figcaption class="carousel-caption">
+          <span data-carousel-context>RT-Pose &middot; seq156</span>
+          <strong data-carousel-title>Stand and Wave Hand</strong>
+        </figcaption>
+        <div class="carousel-tabs" role="tablist" aria-label="RT-Pose actions">
+          <button type="button" class="carousel-tab" role="tab" aria-selected="true" aria-controls="rtpose-stand-wave" data-carousel-index="0">Stand + Wave</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="rtpose-walk-wave-21" data-carousel-index="1" tabindex="-1">Walk + Wave · 021</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="rtpose-walk-wave-162" data-carousel-index="2" tabindex="-1">Walk + Wave · 162</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="rtpose-walk-183" data-carousel-index="3" tabindex="-1">Walk · 183</button>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section paper-section section-muted" id="comparisons">
+    <div class="container page-container">
+      <div class="section-intro text-container">
+        <h2 class="section-title">Comparison with Radar Baselines</h2>
+        <p class="section-lead">
+          Direct side-by-side comparisons include ground truth, <span class="cls-text">mmSimPrior-Cls</span>, <span class="reg-text">mmSimPrior-Reg</span>, mmDiff, mmGPE, and RAPTR. The four 96-frame locomotion clips expose temporal drift, global-orientation errors, and foot sliding.
+        </p>
+      </div>
+
+      <figure class="media-carousel" data-carousel data-accent="mixed" aria-label="All-method radar baseline comparisons">
+        <div class="carousel-stage">
+          <video class="carousel-video" controls muted loop playsinline preload="none"
+                 id="compare-counterclockwise" data-title="Counter-clockwise Walk" data-context="Studio &middot; 96 frames &middot; All methods"
+                 poster="./static/videos/comparison/counterclockwise-walk.webp" aria-label="Counter-clockwise walk comparison across all methods">
+            <source src="./static/videos/comparison/counterclockwise-walk.webm" type="video/webm">
+          </video>
+          <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                 id="compare-forward-backward" data-title="Walk Forward + Backward" data-context="Studio &middot; 96 frames &middot; All methods"
+                 poster="./static/videos/comparison/walk-forward-backward.webp" aria-label="Walk forward and backward comparison across all methods">
+            <source src="./static/videos/comparison/walk-forward-backward.webm" type="video/webm">
+          </video>
+          <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                 id="compare-side-walk" data-title="Side Walk + Turn Back" data-context="Studio &middot; 96 frames &middot; All methods"
+                 poster="./static/videos/comparison/side-walk-turn-back.webp" aria-label="Side walk and turn back comparison across all methods">
+            <source src="./static/videos/comparison/side-walk-turn-back.webm" type="video/webm">
+          </video>
+          <video class="carousel-video" controls muted loop playsinline preload="none" hidden
+                 id="compare-clockwise" data-title="Clockwise Walk" data-context="Studio &middot; 96 frames &middot; All methods"
+                 poster="./static/videos/comparison/clockwise-walk.webp" aria-label="Clockwise walk comparison across all methods">
+            <source src="./static/videos/comparison/clockwise-walk.webm" type="video/webm">
+          </video>
+          <button type="button" class="carousel-arrow carousel-prev" data-carousel-prev aria-label="Previous all-method comparison video" title="Previous video"><span aria-hidden="true">&#8249;</span></button>
+          <button type="button" class="carousel-arrow carousel-next" data-carousel-next aria-label="Next all-method comparison video" title="Next video"><span aria-hidden="true">&#8250;</span></button>
+          <span class="carousel-count" data-carousel-count aria-live="polite">1 / 4</span>
+        </div>
+        <figcaption class="carousel-caption">
+          <span data-carousel-context>Studio &middot; 96 frames &middot; All methods</span>
+          <strong data-carousel-title>Counter-clockwise Walk</strong>
+        </figcaption>
+        <div class="carousel-tabs" role="tablist" aria-label="All-method comparison motions">
+          <button type="button" class="carousel-tab" role="tab" aria-selected="true" aria-controls="compare-counterclockwise" data-carousel-index="0">Counter-clockwise Walk</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="compare-forward-backward" data-carousel-index="1" tabindex="-1">Forward + Backward</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="compare-side-walk" data-carousel-index="2" tabindex="-1">Side Walk + Turn Back</button>
+          <button type="button" class="carousel-tab" role="tab" aria-selected="false" aria-controls="compare-clockwise" data-carousel-index="3" tabindex="-1">Clockwise Walk</button>
+        </div>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer project-footer">
+  <div class="container text-container has-text-centered">
+    <p>mmSimPrior project page &middot; Cheng Guo et al.</p>
+  </div>
+</footer>
+
+</body>
+</html>
