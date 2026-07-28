@@ -4,7 +4,7 @@ Project page for **mmSimPrior: Learning Simulation Priors for Data-Efficient Rea
 
 Visit the project page at [ch3ngguo.github.io/mmsimprior](https://ch3ngguo.github.io/mmsimprior/).
 
-The arXiv and code links are marked as coming soon and will be enabled when their public URLs are available.
+The paper is available on [arXiv](https://arxiv.org/abs/2607.22973). The code link is marked as coming soon and will be enabled when its public URL is available.
 
 ## Local preview
 
