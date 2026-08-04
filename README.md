@@ -1,6 +1,6 @@
 # mmSimPrior
 
-Project page for **mmSimPrior: Learning Simulation Priors for Data-Efficient Real-World Generalizable Radar-Based Human Motion Reconstruction**.
+Project page for **mmSimPrior: Learning Simulation Priors for Data-Efficient and Generalizable Real-World Radar-based Human Motion Reconstruction**.
 
 Visit the project page at [ch3ngguo.github.io/mmsimprior](https://ch3ngguo.github.io/mmsimprior/).
 
