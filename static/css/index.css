@@ -96,12 +96,12 @@ video:focus-visible {
   padding: 3.35rem 1.5rem 3.65rem;
 }
 
-.review-note {
-  margin: 0 0 0.85rem;
-  color: #737c88;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0;
+.venue-note {
+  margin: 1.1rem 0 0;
+  color: var(--mix);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .project-title {
@@ -743,8 +743,8 @@ video:focus-visible {
     font-size: 1.62rem;
   }
 
-  .review-note {
-    font-size: 0.76rem;
+  .venue-note {
+    font-size: 1.2rem;
   }
 
   .carousel-arrow {
