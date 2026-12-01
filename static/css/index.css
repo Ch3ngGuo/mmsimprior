@@ -104,6 +104,48 @@ video:focus-visible {
   letter-spacing: 0.02em;
 }
 
+.bibtex-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.bibtex-header .section-title {
+  margin-bottom: 0;
+}
+
+.bibtex-copy {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bibtex-copy:hover,
+.bibtex-copy:focus {
+  border-color: var(--mix);
+  color: var(--mix);
+}
+
+.bibtex-block {
+  margin: 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .project-title {
   max-width: 1080px;
   margin: 0 auto;
