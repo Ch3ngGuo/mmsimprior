@@ -38,7 +38,7 @@
 
 <header class="project-header">
   <div class="container page-container has-text-centered">
-    <p class="review-note">arXiv preprint &middot; 2607.22973</p>
+    <p class="review-note">AAAI 2027</p>
     <h1 class="project-title">
       <span class="brand-word">mmSimPrior</span>: Learning Simulation Priors for Data-Efficient and Generalizable Real-World Radar-based Human Motion Reconstruction
     </h1>
@@ -97,13 +97,13 @@
       <h2 class="section-title">Abstract</h2>
       <div class="abstract-copy">
         <p>
-          Millimeter-wave (mmWave) radar offers privacy-preserving and lighting-robust sensing for human motion reconstruction, but learning models that generalize across real deployments requires diverse paired radar&ndash;motion data that are costly to collect. Simulation provides scalable supervision, yet models trained on clean synthetic signals transfer poorly because of multipath, clutter, response statistics, and resolution degradation.
+          Millimeter-wave (mmWave) radar enables privacy-preserving and illumination-robust human motion reconstruction, but training generalizable models typically requires costly paired radar&ndash;motion recordings. Simulation can scale such supervision, yet even physics-based simulators cannot fully reproduce real-world multipath, clutter, hardware-specific response statistics, or distance-dependent resolution degradation, leaving a sim-to-real gap.
         </p>
         <p>
-          We present <strong>mmSimPrior</strong>, a simulation-pretrained framework that factorizes transferable knowledge into signal, motion, and radar-to-motion mapping priors. A multi-modal signal encoder is pretrained with a physics-informed domain-randomization curriculum that emulates propagation- and acquisition-level variations, while a joint-temporal tokenizer learns a discrete prior over plausible human motion. A shared mapping prior supports classification over a learned motion codebook for constrained zero-shot reconstruction and continuous regression for flexible limited-data adaptation.
+          We present <strong>mmSimPrior</strong>, a simulation-pretrained framework that factorizes transferable knowledge into signal, motion, and radar-to-motion mapping priors. To learn transferable signal and motion priors, we pretrain a multimodal radar encoder with a physics-informed domain-randomization curriculum designed to mitigate the sim-to-real gap by approximating real-world propagation- and acquisition-level variations, while a joint-temporal tokenizer learns a discrete prior over plausible human motion. A dual-mode mapping module predicts either motion-code distributions for structurally constrained zero-shot reconstruction or continuous motion parameters for flexible adaptation from limited real data.
         </p>
         <p>
-          We further construct a 4.2M-frame, 31K-sequence dataset suite and introduce a No-Overlap Setting that excludes repeated complete subject&ndash;environment&ndash;location&ndash;motion configurations across adaptation and test. Experiments on mmSimPrior-Real and RT-Pose demonstrate consistent gains: with only 24 paired real sequences, <span class="reg-text">mmSimPrior-Reg</span> reduces MPJPE by 24.7&ndash;39.0% over the strongest baseline across the three environments, while <span class="cls-text">mmSimPrior-Cls</span> reduces zero-shot MPJPE by 8.5% without finetuning.
+          We further construct a 4.2M-frame, 31K-sequence dataset suite and introduce a No-Overlap Setting that prevents any exact subject&ndash;environment&ndash;location&ndash;motion tuple from appearing in both the adaptation and test sets. Experiments on mmSimPrior-Real and RT-Pose demonstrate consistent gains: with only 24 paired real sequences, <span class="reg-text">mmSimPrior-Reg</span> reduces MPJPE by 24.7&ndash;39.0% over the strongest baseline across the three environments, while <span class="cls-text">mmSimPrior-Cls</span> reduces zero-shot MPJPE by 8.5% without finetuning.
         </p>
       </div>
     </div>
@@ -133,13 +133,13 @@
   <section class="section paper-section section-muted" id="adaptation">
     <div class="container page-container">
       <div class="section-intro text-container accent-reg">
-        <h2 class="section-title">Minute-level Real-world Adaptation</h2>
+        <h2 class="section-title">Adaptation with 24 Real Sequences</h2>
         <p class="section-lead">
-          With only 24 paired real sequences, approximately one minute of supervision, <span class="reg-text">mmSimPrior-Reg</span> reduces MPJPE by 27.0%, 24.7%, and 39.0% in Hall, Lab, and Studio relative to the strongest adapted baseline.
+          With only 24 paired real sequences, <span class="reg-text">mmSimPrior-Reg</span> reduces MPJPE by 27.0%, 24.7%, and 39.0% in Hall, Lab, and Studio relative to the strongest adapted baseline.
         </p>
       </div>
 
-      <figure class="media-carousel" data-carousel data-accent="reg" aria-label="Minute-level real-world adaptation examples">
+      <figure class="media-carousel" data-carousel data-accent="reg" aria-label="Adaptation with 24 real sequences examples">
         <div class="carousel-stage">
           <video class="carousel-video" controls muted loop playsinline preload="none"
                  id="adaptation-jump" data-title="Jump Forward + Back" data-context="Hall &middot; Mid"
