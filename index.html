@@ -35,6 +35,7 @@
     <div class="navbar-menu">
       <div class="navbar-end">
         <a class="navbar-item" href="#abstract">Abstract</a>
+        <a class="navbar-item" href="#video">Video</a>
         <a class="navbar-item" href="#overview">Overview</a>
         <a class="navbar-item" href="#adaptation">Adaptation</a>
         <a class="navbar-item" href="#zero-shot">Zero-shot</a>
@@ -74,6 +75,10 @@
       <a class="resource-button resource-button-arxiv" href="https://arxiv.org/abs/2607.22973" target="_blank" rel="noopener">
         <span class="resource-button-label">arXiv</span>
         <span class="resource-button-detail">2607.22973</span>
+      </a>
+      <a class="resource-button resource-button-video" href="#video">
+        <span class="resource-button-label">Video</span>
+        <span class="resource-button-detail">1:41 overview</span>
       </a>
       <span class="resource-button is-disabled" aria-disabled="true">
         <span class="resource-button-label">Code</span>
@@ -120,7 +125,22 @@
     </div>
   </section>
 
-  <section class="section paper-section" id="overview">
+  <section class="section paper-section" id="video">
+    <div class="container page-container">
+      <div class="section-intro text-container">
+        <h2 class="section-title">Video</h2>
+      </div>
+      <figure class="hero-media project-video">
+        <video data-manual-video controls playsinline preload="none"
+               poster="./static/videos/project/mmsimprior_video_poster.jpg"
+               aria-label="mmSimPrior project video">
+          <source src="./static/videos/project/mmsimprior_video.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section paper-section section-muted" id="overview">
     <div class="container page-container">
       <div class="section-intro text-container">
         <h2 class="section-title">Overview</h2>
@@ -141,7 +161,7 @@
     </div>
   </section>
 
-  <section class="section paper-section section-muted" id="adaptation">
+  <section class="section paper-section" id="adaptation">
     <div class="container page-container">
       <div class="section-intro text-container accent-reg">
         <h2 class="section-title">Adaptation with 24 Real Sequences</h2>
@@ -190,7 +210,7 @@
     </div>
   </section>
 
-  <section class="section paper-section" id="zero-shot">
+  <section class="section paper-section section-muted" id="zero-shot">
     <div class="container page-container">
       <div class="section-intro text-container accent-cls">
         <h2 class="section-title">Zero-shot Transfer</h2>
@@ -233,7 +253,7 @@
     </div>
   </section>
 
-  <section class="section paper-section section-muted" id="generalization">
+  <section class="section paper-section" id="generalization">
     <div class="container page-container">
       <div class="section-intro text-container">
         <h2 class="section-title">Generalization to Held-out Factors</h2>
@@ -388,7 +408,7 @@
     </div>
   </section>
 
-  <section class="section paper-section" id="rtpose">
+  <section class="section paper-section section-muted" id="rtpose">
     <div class="container page-container">
       <div class="section-intro text-container accent-reg">
         <h2 class="section-title">External Validation on RT-Pose</h2>
@@ -437,7 +457,7 @@
     </div>
   </section>
 
-  <section class="section paper-section section-muted" id="comparisons">
+  <section class="section paper-section" id="comparisons">
     <div class="container page-container">
       <div class="section-intro text-container">
         <h2 class="section-title">Comparison with Radar Baselines</h2>
@@ -486,7 +506,7 @@
     </div>
   </section>
 
-  <section class="section paper-section" id="bibtex">
+  <section class="section paper-section section-muted" id="bibtex">
     <div class="container text-container">
       <div class="bibtex-header">
         <h2 class="section-title">BibTeX</h2>

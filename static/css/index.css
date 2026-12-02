@@ -243,6 +243,14 @@ video:focus-visible {
   border-left-color: var(--cls);
 }
 
+.resource-button-video {
+  border-left-color: var(--mix);
+}
+
+.project-video {
+  margin-top: 1.25rem;
+}
+
 .resource-button:hover,
 .resource-button:focus-visible {
   border-color: var(--mix);

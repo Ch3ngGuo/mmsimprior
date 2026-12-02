@@ -22,7 +22,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  var pageVideos = Array.from(document.querySelectorAll('video'));
+  var pageVideos = Array.from(document.querySelectorAll('video:not([data-manual-video])'));
+  var manualVideos = Array.from(document.querySelectorAll('video[data-manual-video]'));
   var autoplayRegions = [];
   var autoplayObserver = null;
 
@@ -41,6 +42,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function syncAutoplay() {
+    if (manualVideos.some(function (video) { return !video.paused && !video.ended; })) {
+      pageVideos.forEach(function (video) {
+        video.pause();
+      });
+      return;
+    }
     if (document.hidden) {
       pageVideos.forEach(function (video) {
         video.pause();
@@ -105,6 +112,16 @@ document.addEventListener('DOMContentLoaded', function () {
         if (otherVideo !== video) otherVideo.pause();
       });
     });
+  });
+
+  manualVideos.forEach(function (video) {
+    video.addEventListener('play', function () {
+      pageVideos.forEach(function (other) {
+        other.pause();
+      });
+    });
+    video.addEventListener('pause', function () { syncAutoplay(); });
+    video.addEventListener('ended', function () { syncAutoplay(); });
   });
 
   document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
